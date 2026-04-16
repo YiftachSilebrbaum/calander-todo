@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar + To-Do</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>לוח שנה של עדן </h1>
+
+        <div class="controls">
+          <button id="todayBtn" type="button">Today</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="calendar card" aria-label="Calendar">
+          <div class="cal-header">
+            <button id="prevMonth" type="button" aria-label="Previous month">◀</button>
+
+            <div class="month-title">
+              <div id="monthLabel" class="month-label"></div>
+              <div id="selectedLabel" class="selected-label"></div>
+            </div>
+
+            <button id="nextMonth" type="button" aria-label="Next month">▶</button>
+          </div>
+
+          <div class="dow" aria-hidden="true">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+
+          <div id="grid" class="grid" role="grid" aria-label="Calendar grid"></div>
+        </section>
+
+        <section class="todos card" aria-label="To-do list">
+          <h2>To-do</h2>
+
+          <form id="todoForm" class="todo-form">
+            <input id="todoInput" type="text" placeholder="Add a task…" autocomplete="off" />
+            <button type="submit">Add</button>
+          </form>
+
+          <div class="todo-meta">
+            <span id="countLabel"></span>
+            <button id="clearDoneBtn" type="button" class="linklike">Clear completed</button>
+          </div>
+
+          <ul id="todoList" class="todo-list"></ul>
+        </section>
+
+        <section class="notes card" aria-label="Notes">
+          <h2>אירועים</h2>
+
+          <form id="eventForm" class="event-form">
+            <input id="eventInput" type="text" placeholder="Add an event…" autocomplete="off" />
+            <button type="submit">Add</button>
+          </form>
+
+          <div class="event-meta">
+            <span id="eventCountLabel"></span>
+          </div>
+
+          <ul id="eventList" class="event-list"></ul>
+        </section>
+      </main>
+
+      <footer class="footer" style="display: none;">
+        <small>Saved locally in your browser (localStorage).</small>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
